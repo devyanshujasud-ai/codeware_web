@@ -16,8 +16,19 @@ export interface SocialLinks {
 export interface TeamMember {
   id: string;
   name: string;
-  role: string;
-  image: string;
+  domain: string;
+  role?: string;
+  branch?: string;
+  year?: string;
+  languages?: string;
+  isTeamLead?: boolean;
+  project?: {
+    name: string;
+    description: string;
+    technologies?: string;
+    repository?: string;
+  };
+  image?: string;
   imagePosition?: ImagePosition;
   imageTransform?: {
     x?: number;

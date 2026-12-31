@@ -2,6 +2,7 @@
 
 import type { TeamMember } from '@/lib/types';
 import Image from 'next/image';
+import MemberDetails from './MemberDetails';
 
 interface MemberCardProps {
   member: TeamMember;
@@ -61,16 +62,16 @@ const getSocialIconPath = (type: string) => {
   }
 };
 // Individual social badge — icon circle + label
-const SocialBadge = ({ type, url }: { type: string; url: string }) => (
+const SocialBadge = ({ type, url, name }: { type: string; url: string; name: string }) => (
   <a
     href={url}
     target="_blank"
     rel="noopener noreferrer"
-    aria-label={type}
+    aria-label={`${name} on ${type === 'github' ? 'GitHub' : type === 'linkedin' ? 'LinkedIn' : 'Instagram'}`}
     className="group/social shrink-0 transition-opacity duration-150 hover:opacity-80"
   >
-    <span className="w-3.5 h-3.5 xs:w-4 xs:h-4 sm:w-6 sm:h-6 rounded-full border xs:border-[1.5px] border-[#0e1713]/80 flex items-center justify-center bg-transparent group-hover/social:bg-[#0e1713] group-hover/social:border-[#0e1713] transition-all duration-200 shrink-0 shadow-[0_1px_3px_rgba(0,0,0,0.15)]">
-      <svg className="w-2 h-2 xs:w-2.5 xs:h-2.5 sm:w-3.5 sm:h-3.5 fill-current text-[#0e1713] group-hover/social:text-[#fafaf7] transition-colors duration-200" viewBox="0 0 24 24" aria-hidden="true">
+    <span className="size-[max(20px,7.5cqw)] rounded-full border xs:border-[1.5px] border-[#0e1713]/80 flex items-center justify-center bg-transparent group-hover/social:bg-[#0e1713] group-hover/social:border-[#0e1713] transition-all duration-200 shrink-0 shadow-[0_1px_3px_rgba(0,0,0,0.15)]">
+      <svg className="size-[max(12px,4.5cqw)] fill-current text-[#0e1713] group-hover/social:text-[#fafaf7] transition-colors duration-200" viewBox="0 0 24 24" aria-hidden="true">
         {getSocialIconPath(type)}
       </svg>
     </span>
@@ -92,20 +93,19 @@ export default function MemberCard({ member, teamColor = '#D4643B', teamName = '
     .toUpperCase();
 
   // Role sidebar uppercase
-  const verticalRole = member.role.toUpperCase();
+  const verticalRole = (member.role ?? member.domain).toUpperCase();
 
   // Check if image is standard mock placeholder
-  const isPlaceholder = !member.image || member.image.includes('placeholder');
+  const portrait = member.image && !member.image.includes('placeholder') ? member.image : null;
 
   // Collect all available socials as ordered list
   const socialEntries: Array<{ type: string; url: string }> = [];
   if (member.socials.linkedin) socialEntries.push({ type: 'linkedin', url: member.socials.linkedin });
   if (member.socials.github) socialEntries.push({ type: 'github', url: member.socials.github });
   if (member.socials.instagram) socialEntries.push({ type: 'instagram', url: member.socials.instagram });
-  const displaySocials = socialEntries;
 
   return (
-    <div className="group relative w-full max-w-[325px] mx-auto aspect-[3/5] bg-[#fafaf7] text-[#0e1713] border-2 sm:border-[3px] border-[#0e1713] rounded-xl sm:rounded-2xl overflow-hidden shadow-[4px_4px_0px_#0e1713] hover:-translate-y-1.5 hover:shadow-[6px_6px_0px_#0e1713] sm:shadow-[6px_6px_0px_#0e1713] sm:hover:shadow-[10px_10px_0px_#0e1713] transition-all duration-300 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] select-none [--img-scale-factor:0.46] xs:[--img-scale-factor:0.58] sm:[--img-scale-factor:1]">
+    <div id={member.id} className="group relative scroll-mt-32 [container-type:inline-size] w-full max-w-[325px] mx-auto aspect-[3/5] bg-[#fafaf7] text-[#0e1713] border-2 sm:border-[3px] border-[#0e1713] rounded-xl sm:rounded-2xl overflow-hidden shadow-[4px_4px_0px_#0e1713] hover:-translate-y-1.5 hover:shadow-[6px_6px_0px_#0e1713] sm:shadow-[6px_6px_0px_#0e1713] sm:hover:shadow-[10px_10px_0px_#0e1713] transition-all duration-300 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] select-none [--img-scale-factor:0.46] xs:[--img-scale-factor:0.58] sm:[--img-scale-factor:1]">
       
       {/* 1. Waves Background Texture */}
       <svg
@@ -113,7 +113,7 @@ export default function MemberCard({ member, teamColor = '#D4643B', teamName = '
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          <pattern id="seigaiha" width="40" height="24" patternUnits="userSpaceOnUse">
+          <pattern id={`waves-${member.id}`} width="40" height="24" patternUnits="userSpaceOnUse">
             <path
               d="M0 24 C10 24, 15 12, 20 12 C25 12, 30 24, 40 24 M0 12 C10 12, 15 0, 20 0 C25 0, 30 12, 40 12"
               fill="none"
@@ -122,11 +122,11 @@ export default function MemberCard({ member, teamColor = '#D4643B', teamName = '
             />
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill="url(#seigaiha)" />
+        <rect width="100%" height="100%" fill={`url(#waves-${member.id})`} />
       </svg>
 
       {/* Card Content Layout */}
-      <div className="relative h-full flex flex-col justify-between p-4 z-10">
+      <div className="relative h-full flex flex-col justify-between p-[5cqw] z-10">
         
         {/* 2. Top Header Info */}
         <div className="flex items-center justify-between border-b border-[#0e1713]/25 pb-1 sm:pb-2">
@@ -156,17 +156,18 @@ export default function MemberCard({ member, teamColor = '#D4643B', teamName = '
         </div>
 
         {/* 3. Card Body: Sidebar & Picture Panel */}
-        <div className="relative flex-grow my-1 sm:my-3 flex gap-1.5 sm:gap-3 h-[60%] min-h-[100px] xs:min-h-[130px] sm:min-h-[220px]">
+        <div className="relative flex-1 my-[3cqw] flex gap-[3.7cqw] min-h-0">
           
           {/* A. Vertical Role Sidebar */}
-          <div className="w-4 xs:w-5 sm:w-9 bg-[#0e1713] rounded-sm sm:rounded-lg border sm:border-2 border-[#0e1713] flex flex-col items-center justify-end py-1 sm:py-3 text-white overflow-hidden shadow-[2px_2px_0px_rgba(0,0,0,0.15)] relative">
+          <div className="w-[11cqw] shrink-0 bg-[#0e1713] rounded-sm sm:rounded-lg border sm:border-2 border-[#0e1713] flex flex-col items-center justify-end pt-[6cqw] pb-[2cqw] text-white overflow-hidden shadow-[2px_2px_0px_rgba(0,0,0,0.15)] relative">
             {/* Textured lines inside role sidebar */}
             <div className="absolute top-0 inset-x-0 h-1 sm:h-4 bg-yellow-300 border-b sm:border-b-2 border-[#0e1713]" />
             <div className="flex-grow flex items-center justify-center">
               <span
-                className="font-mono text-[5px] xs:text-[7px] sm:text-[10px] font-[800] tracking-[0.22em] text-[#fafaf7] whitespace-nowrap select-none"
+                className="font-mono font-[800] tracking-[0.16em] text-[#fafaf7] whitespace-nowrap select-none"
                 style={{
                   writingMode: 'vertical-rl',
+                  fontSize: `${Math.min(3.8, 88 / verticalRole.length)}cqw`,
                   transform: 'rotate(180deg)',
                 }}
               >
@@ -195,7 +196,7 @@ export default function MemberCard({ member, teamColor = '#D4643B', teamName = '
 
             {/* CUTOUT PHOTO OR HIGH-FIDELITY AVATAR FALLBACK */}
             <div className="absolute inset-0 flex items-end justify-center z-10 overflow-visible rounded-sm">
-              {isPlaceholder ? (
+              {!portrait ? (
                 // Super styled neo-brutalist pop art avatar
                 <div className="w-full h-full flex flex-col items-center justify-center p-3 relative group-hover:scale-105 transition-transform duration-300">
                   {/* Decorative big shadow initials */}
@@ -205,13 +206,13 @@ export default function MemberCard({ member, teamColor = '#D4643B', teamName = '
                   
                   {/* Floating bubble for initials */}
                   <div
-                    className="w-24 h-24 rounded-full flex flex-col items-center justify-center border-[3px] border-[#0e1713] text-white font-display font-[900] text-3xl uppercase tracking-tighter shadow-[4px_4px_0px_#0e1713] rotate-[-4deg] scale-95 hover:rotate-3 transition-transform duration-300"
+                    className="size-[31cqw] rounded-full flex flex-col items-center justify-center border-[3px] border-[#0e1713] text-white font-display font-[900] text-[10cqw] uppercase tracking-tighter shadow-[4px_4px_0px_#0e1713] rotate-[-4deg] scale-95 hover:rotate-3 transition-transform duration-300"
                     style={{
                       background: `linear-gradient(135deg, ${teamColor}, #0e1713)`,
                     }}
                   >
                     <span className="drop-shadow-[1.5px_1.5px_0px_#000]">{initials}</span>
-                    <span className="text-[9px] font-mono tracking-widest text-yellow-300 font-bold drop-shadow-[0.5px_0.5px_0px_#000] mt-0.5">
+                    <span className="text-[2.8cqw] font-mono tracking-widest text-yellow-300 font-bold drop-shadow-[0.5px_0.5px_0px_#000] mt-0.5">
                       CODEWARE
                     </span>
                   </div>
@@ -222,7 +223,7 @@ export default function MemberCard({ member, teamColor = '#D4643B', teamName = '
                   style={{ clipPath: 'polygon(0% -100%, 100% -100%, 100% 100%, 0% 100%)' }}>
                 <div className="relative h-[95%] w-[90%]">
                   <Image
-                    src={member.image}
+                    src={portrait}
                     alt={member.name}
                     fill
                     sizes="(max-width: 640px) 90vw, 300px"
@@ -377,11 +378,11 @@ export default function MemberCard({ member, teamColor = '#D4643B', teamName = '
         </div>
 
         {/* 5. Name Overlay Block */}
-        <div className="relative z-20 -mt-3 xs:-mt-4 sm:-mt-6 mb-1 sm:mb-2 mr-1 flex flex-col font-display font-[900] leading-[0.9] select-none pl-5 xs:pl-7 sm:pl-[47px]">
+        <div className="relative z-20 -mt-3 xs:-mt-4 sm:-mt-6 mb-1 sm:mb-2 mr-1 flex flex-col font-display font-[900] leading-[0.9] select-none pl-[14cqw]">
           {/* Sparkle inline icon overlayed next to last name */}
           <div className="flex items-center gap-1.5">
             <span
-              className="text-[0.85rem] xs:text-[1.1rem] sm:text-[1.8rem] font-[900] text-white uppercase tracking-tight select-none"
+              className="text-[8.6cqw] font-[900] text-white uppercase tracking-tight select-none"
               style={{
                 WebkitTextStroke: '1.5px #0e1713',
                 paintOrder: 'stroke fill',
@@ -393,11 +394,11 @@ export default function MemberCard({ member, teamColor = '#D4643B', teamName = '
             </span>
           </div>
           <div className="flex items-center gap-1 xs:gap-2 mt-0.5">
-            <div className="scale-[0.5] sm:scale-100 origin-left flex-shrink-0 w-3 h-3 xs:w-4 xs:h-4 sm:w-7 sm:h-7 flex items-center justify-center">
-              <SparkleIcon className="w-3 h-3 xs:w-4 xs:h-4 sm:w-7 sm:h-7" />
+            <div className="scale-[0.5] sm:scale-100 origin-left flex-shrink-0 size-[8cqw] flex items-center justify-center">
+              <SparkleIcon className="size-[8cqw]" />
             </div>
             <span
-              className="text-[0.85rem] xs:text-[1.1rem] sm:text-[1.8rem] font-[900] text-white uppercase tracking-tight select-none"
+              className="text-[8.6cqw] font-[900] text-white uppercase tracking-tight select-none"
               style={{
                 WebkitTextStroke: '1.5px #0e1713',
                 paintOrder: 'stroke fill',
@@ -412,28 +413,23 @@ export default function MemberCard({ member, teamColor = '#D4643B', teamName = '
 
         {/* 6. Footer Layout */}
         <div className="border-t sm:border-t-[2.5px] border-[#0e1713] pt-1 mt-0.5 sm:pt-2 sm:mt-1 flex flex-col gap-1 sm:gap-2">
-          {/* Barcode & Period */}
-          <div className="flex items-center justify-between gap-1 sm:gap-2 px-1">
+          {/* Barcode and project details */}
+          <div className="relative flex min-h-6 items-center justify-between gap-1 sm:gap-2 px-1">
             <div className="flex items-center gap-1">
-              <Barcode className="w-10 h-3 xs:w-14 xs:h-4.5 sm:w-20 sm:h-6" />
+              <Barcode className="w-[24cqw] h-[7cqw]" />
               {/* Expand technical arrow graphic */}
-              <svg className="w-2 h-2 xs:w-2.5 xs:h-2.5 sm:w-3.5 sm:h-3.5 text-[#0e1713]/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-              </svg>
+              {member.role && (
+                <svg aria-hidden="true" className="size-[max(12px,4.5cqw)] text-[#0e1713]/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                </svg>
+              )}
             </div>
-            <div className="flex flex-col items-end leading-[1.1]">
-              <span className="font-mono text-[4px] xs:text-[5px] sm:text-[7px] font-[800] tracking-wider text-[#0e1713]/55 uppercase">
-                MEMBERSHIP TERM
-              </span>
-              <span className="font-mono text-[5px] xs:text-[6px] sm:text-[9px] font-[900] tracking-tight text-[#0e1713]">
-                TEAM PROFILES
-              </span>
-            </div>
+            {member.role && <MemberDetails member={member} />}
           </div>
 
           {/* 7. Bottom Social Accent Bar */}
           <div
-            className="h-5 xs:h-6 sm:h-9 -mx-4 -mb-4 flex items-center relative overflow-hidden"
+            className="h-[max(24px,11cqw)] -mx-[5cqw] -mb-[5cqw] flex items-center relative overflow-hidden"
             style={{ backgroundColor: teamColor }}
           >
             {/* ── Golden quarter-circle arc in bottom-left corner ── */}
@@ -444,15 +440,10 @@ export default function MemberCard({ member, teamColor = '#D4643B', teamName = '
             <div className="absolute inset-0 bg-gradient-to-b from-black/10 to-transparent pointer-events-none z-10" />
 
             {/* Social badges row — centred with left offset to clear the arc */}
-            <div className="relative z-20 flex items-center justify-center w-full pl-6 xs:pl-8 sm:pl-10 pr-1.5 xs:pr-2 sm:pr-3 gap-1 xs:gap-1.5 sm:gap-3">
-              {displaySocials.map(({ type, url }) => (
-                <SocialBadge key={type} type={type} url={url} />
+            <div className="relative z-20 flex items-center justify-center w-full pl-6 xs:pl-8 sm:pl-10 pr-1.5 xs:pr-2 sm:pr-3 gap-2 sm:gap-3">
+              {socialEntries.map(({ type, url }) => (
+                <SocialBadge key={type} type={type} url={url} name={member.name} />
               ))}
-              {displaySocials.length === 0 && (
-                <span className="text-[5px] xs:text-[6px] sm:text-[8px] font-bold text-white/50 italic tracking-wide">
-                  no links
-                </span>
-              )}
             </div>
 
             {/* Mini crosshair decorative dot — bottom right */}

@@ -39,7 +39,7 @@ export default function TeamSection({ team }: { team: Team }) {
             {team.name}
           </h2>
         </div>
-        <p className="text-body max-w-2xl mx-auto">{team.description}</p>
+        {team.description && <p className="text-body max-w-2xl mx-auto">{team.description}</p>}
         <div className="w-16 h-1 mt-4 rounded-full" style={{ backgroundColor: team.color }} />
       </div>
 
@@ -48,7 +48,7 @@ export default function TeamSection({ team }: { team: Team }) {
           <h3 className="text-mono text-xs mb-6 tracking-[0.2em] text-[var(--text-accent)] text-center">
             {'// TEAM LEAD'}
           </h3>
-          <div className="member-card w-full max-w-[325px]">
+          <div className="member-card w-full max-w-[180px] sm:max-w-[325px]">
             <MemberCard member={team.leader} teamColor={team.color} teamName={team.name} />
           </div>
         </div>

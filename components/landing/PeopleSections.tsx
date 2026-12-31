@@ -1,6 +1,40 @@
-import { CORE_TEAM, LEADERSHIP } from '@/lib/data/people';
+import { LEADERSHIP, type ClubPerson } from '@/lib/data/people';
+import CoreTeamStrip from './CoreTeamStrip';
 
-function PeopleCards({ people }: { people: typeof CORE_TEAM }) {
+function LeadershipHeader() {
+  return (
+    <div className="leadership-header text-center mb-8 md:mb-14">
+      {/* Decorative line */}
+      <div className="flex items-center justify-center gap-4 mb-5">
+        <div className="h-px w-12 bg-gradient-to-r from-transparent to-[#00D4FF]/40" />
+        <span className="text-[10px] font-mono uppercase tracking-[0.4em] text-[#00D4FF]/50">
+          Codeware · YCCE
+        </span>
+        <div className="h-px w-12 bg-gradient-to-l from-transparent to-[#00D4FF]/40" />
+      </div>
+
+      {/* Main Heading */}
+      <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
+        <span className="text-white">Our </span>
+        <span
+          style={{
+            background: 'linear-gradient(135deg, #00D4FF, #0099CC, #00D4FF)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+          }}
+        >
+          Leadership
+        </span>
+      </h2>
+
+      <p className="mt-4 text-[#A1A6B4] text-sm md:text-base max-w-md mx-auto leading-relaxed">
+        Visionaries driving innovation, collaboration, and technical excellence
+      </p>
+    </div>
+  );
+}
+
+function PeopleCards({ people }: { people: ClubPerson[] }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {people.map((person) => (
@@ -42,39 +76,11 @@ function PeopleEmptyState({
 
 export default function PeopleSections() {
   return (
-    <div className="bg-[#080a0d] text-white">
-      <section id="core-team" className="section-padding">
-        <div className="container-wide">
-          <div className="mb-10 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-primary">Codeware · YCCE</p>
-            <h2 className="mt-3 font-display text-4xl font-bold text-primary sm:text-5xl">Core Team</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-base text-white/60 sm:text-lg">
-              Meet the students who help build and support the Codeware community.
-            </p>
-          </div>
-          {CORE_TEAM.length > 0 ? (
-            <PeopleCards people={CORE_TEAM} />
-          ) : (
-            <PeopleEmptyState
-              label="Student community"
-              title="Core team profiles are being prepared."
-              description="Current Codeware member names and roles will appear here once the roster is confirmed."
-            />
-          )}
-        </div>
-      </section>
-
-      <section id="leadership" className="section-padding border-t border-white/10 bg-black/40">
-        <div className="container-wide">
-          <div className="mb-10 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-primary">Guidance · Collaboration · Learning</p>
-            <h2 className="mt-3 font-display text-4xl font-bold text-white sm:text-5xl">
-              Our <span className="gradient-text-primary">Leadership</span>
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-base text-white/60 sm:text-lg">
-              The people who guide Codeware at YCCE.
-            </p>
-          </div>
+    <>
+      <CoreTeamStrip />
+      <section id="leadership" className="px-4 sm:px-6 lg:px-10 py-14 sm:py-20 md:py-28 bg-[#09090b]">
+        <div className="max-w-7xl mx-auto">
+          <LeadershipHeader />
           {LEADERSHIP.length > 0 ? (
             <PeopleCards people={LEADERSHIP} />
           ) : (
@@ -86,6 +92,6 @@ export default function PeopleSections() {
           )}
         </div>
       </section>
-    </div>
+    </>
   );
 }

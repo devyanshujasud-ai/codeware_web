@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { TEAMS } from '@/lib/data/teams';
+import { TEAM_DIRECTORY } from '@/lib/data/teams';
 import TeamsFilteredList from '@/components/team/TeamsFilteredList';
 
 export const metadata: Metadata = {
@@ -23,10 +23,10 @@ export default function TeamPage() {
       <div className="relative z-10">
         <section className="section-padding flex flex-col items-center pb-8 text-center">
           <div className="container-wide flex flex-col items-center text-center">
-            <p className="text-mono mb-4 text-xs tracking-[0.2em]">{'// OUR TEAMS'}</p>
-            <h1 className="text-display mb-4 text-[#51C4F9]">Technical Teams</h1>
+            <p className="text-mono mb-4 text-xs tracking-[0.2em]">{'// OUR PEOPLE'}</p>
+            <h1 className="text-display mb-4 text-[#51C4F9]">Our Team</h1>
             <p className="text-body mx-auto max-w-2xl text-lg">
-              Explore the technical areas Codeware brings together. Confirmed member details will be added as they are provided.
+              Meet the people behind Codeware Coding Club at YCCE and explore their projects.
             </p>
           </div>
         </section>
@@ -34,7 +34,7 @@ export default function TeamPage() {
         <hr className="section-divider" />
 
         <div className="container-wide">
-          <TeamsFilteredList teams={TEAMS} />
+          <TeamsFilteredList teams={TEAM_DIRECTORY} />
         </div>
       </div>
     </main>

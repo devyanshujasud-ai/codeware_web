@@ -9,6 +9,7 @@ export default function TeamsCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const activeTeam = TEAMS[activeIndex];
+  const profileCount = activeTeam.members.length + Number(Boolean(activeTeam.leader));
 
   const navigate = (direction: 'next' | 'prev') => {
     if (isAnimating) return;
@@ -46,7 +47,7 @@ export default function TeamsCarousel() {
               {activeTeam.description}
             </p>
             <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/75">
-              Member details coming soon
+              {profileCount ? `${profileCount} ${profileCount === 1 ? 'profile' : 'profiles'}` : 'Member details coming soon'}
             </p>
             <div className="flex gap-4">
               <button type="button" onClick={() => navigate('prev')} aria-label="Previous team" className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-white transition-all hover:scale-110 hover:bg-white/10 sm:h-16 sm:w-16">
@@ -58,7 +59,7 @@ export default function TeamsCarousel() {
             </div>
           </div>
 
-          <Link href="/team" className="ml-auto flex items-center text-2xl font-black uppercase tracking-tight text-white transition-opacity hover:opacity-80 sm:ml-0 sm:text-5xl" style={{ fontFamily: 'var(--font-display)' }}>
+          <Link href={`/team#${activeTeam.slug}`} className="ml-auto flex items-center text-2xl font-black uppercase tracking-tight text-white transition-opacity hover:opacity-80 sm:ml-0 sm:text-5xl" style={{ fontFamily: 'var(--font-display)' }}>
             Discover It <ArrowRight className="ml-2 h-5 w-5 sm:h-8 sm:w-8" strokeWidth={2.25} />
           </Link>
         </div>
