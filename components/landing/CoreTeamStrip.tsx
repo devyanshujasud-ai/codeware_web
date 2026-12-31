@@ -168,7 +168,7 @@ export default function CoreTeamStrip() {
                 <Link
                   key={member.id}
                   href={`/team#${member.id}`}
-                  aria-label={`${member.name}, ${member.role}`}
+                  aria-label={`${member.name}, ${member.role ?? member.domain}`}
                   className={`flex-shrink-0 w-[56vw] sm:w-[36vw] md:w-[26vw] lg:w-full min-w-0 snap-center relative group block transition-all duration-500 ease-out cursor-pointer ${desktopOffset}`}
                 >
                   {/* Outer Skew Wrapper (Card height aspect-3/5.6, roundness reduced to 8px) */}

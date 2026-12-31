@@ -5,7 +5,7 @@ function profiles(domain: string, firstMemberId?: string) {
   const matching = MEMBERS.filter((member) => member.domain === domain);
   const members = matching.filter((member) => !member.isTeamLead);
 
-  // Team leads render separately above the grid. Keep the homepage in sheet order.
+  // Team leads render separately above the grid. Reorder only this domain's cards.
   const firstIndex = members.findIndex((member) => member.id === firstMemberId);
   if (firstIndex > 0) {
     const [first] = members.splice(firstIndex, 1);

@@ -1,6 +1,6 @@
 import type { TeamMember } from '@/lib/types';
 
-// Public profile fields only. Keep the response order for the homepage strip.
+// Public profile fields in spreadsheet order.
 export const MEMBERS: TeamMember[] = [
   {
     id: "rushikesh-korde",
@@ -270,7 +270,20 @@ export const MEMBERS: TeamMember[] = [
   }
 ];
 
-export const CORE_TEAM = MEMBERS.filter((member) => member.role);
+// Homepage display names and order are independent of the Team page.
+const featuredCards = [
+  { id: 'rushikesh-korde', name: 'Rishikesh Korde' },
+  { id: 'devyanshu-suresh-jasud', name: 'Devyanshu Jasud' },
+  { id: 'himanshu-borikar' },
+];
+
+export const CORE_TEAM = [
+  ...featuredCards.flatMap(({ id, name }) => {
+    const member = MEMBERS.find((profile) => profile.id === id);
+    return member ? [{ ...member, name: name ?? member.name }] : [];
+  }),
+  ...MEMBERS.filter((member) => member.role && !featuredCards.some((card) => card.id === member.id)),
+];
 
 export interface ClubPerson {
   id: string;
