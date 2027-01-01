@@ -1,13 +1,15 @@
 import type { TeamMember } from '@/lib/types';
 
-// Public profile fields in spreadsheet order.
+export const PRESIDENT = {
+  id: "rushikesh-korde",
+  name: "Rushikesh Korde",
+  domain: "App Development",
+  socials: {},
+} satisfies TeamMember;
+
+// Public profile fields only, with one entry per member.
 export const MEMBERS: TeamMember[] = [
-  {
-    id: "rushikesh-korde",
-    name: "Rushikesh Korde",
-    domain: "AI/ML",
-    socials: {}
-  },
+  PRESIDENT,
   {
     id: "anushka-tambore",
     name: "Anushka Tambore",
