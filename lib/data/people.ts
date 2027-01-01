@@ -15,6 +15,7 @@ export const PRESIDENT = {
   project: {
     name: "Lekhan",
     description: "A Marathi-language programming environment that enables users to write and execute code using Marathi keywords, making programming more accessible through regional language computing.",
+    technologies: "Frontend: React.js, TypeScript\nProgramming Logic: JavaScript\nCompiler: Custom JavaScript Transpiler\nStyling: CSS3 Variables\nDeployment: Vercel",
   }
 } satisfies TeamMember;
 
