@@ -72,7 +72,7 @@ export default function LeadershipPortrait({ variant, src, name }: PortraitProps
         }}
       />
       <div
-        className="absolute left-1/2 -translate-x-1/2 h-full"
+        className="absolute left-1/2 -translate-x-1/2 h-full motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.025] origin-bottom"
         style={{
           aspectRatio: `${width} / ${windowHeight}`,
           maskImage: 'linear-gradient(black 73%, transparent 99%)',
