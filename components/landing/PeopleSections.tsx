@@ -101,6 +101,24 @@ function LeadershipCard({ person }: { person: typeof MENTOR | typeof PRESIDENT }
             {isMentor ? 'Club Mentor' : 'Club President'}
           </h4>
         </div>
+
+        <div className="relative border-t border-white/[0.08] pt-3 md:pt-4">
+          <p className="text-[#A1A6B4] text-[11px] sm:text-xs md:text-[13px] leading-relaxed max-w-3xl">
+            {isMentor ? (
+              <>
+                <span className="mr-2 font-bold text-primary">Research interests</span>
+                {person.interests.join(' · ')}
+              </>
+            ) : (
+              <>
+                <a href={person.project.repository} target="_blank" rel="noopener noreferrer" className="mr-2 font-bold text-primary hover:underline">
+                  {person.project.name} ↗
+                </a>
+                {person.project.description}
+              </>
+            )}
+          </p>
+        </div>
       </div>
     </div>
   );
