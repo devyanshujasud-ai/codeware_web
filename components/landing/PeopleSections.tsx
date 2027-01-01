@@ -165,6 +165,17 @@ function LeadershipSection() {
         start: 'top 75%',
       },
     });
+
+    gsap.from('.leadership-header', {
+      opacity: 0,
+      y: 30,
+      duration: 0.9,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: 'top 85%',
+      },
+    });
   }, { scope: sectionRef });
 
   return (
