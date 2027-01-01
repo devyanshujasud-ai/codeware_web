@@ -10,6 +10,7 @@ export const PRESIDENT = {
   languages: "Java, Python",
   socials: {
     github: "https://github.com/korderushi07",
+    linkedin: "https://www.linkedin.com/in/rushikesh-korde07"
   },
 } satisfies TeamMember;
 
