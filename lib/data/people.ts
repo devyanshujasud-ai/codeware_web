@@ -4,6 +4,7 @@ export const MENTOR = {
   name: "Dr. Kavita Singh",
   role: "Faculty Mentor, Codeware Coding Club",
   department: "Head, Department of Computer Technology",
+  image: "/images/people/kavita-singh.png",
   socials: { linkedin: "https://www.linkedin.com/in/kavita-singh-a497874b" },
   interests: ["Image Processing", "Computer Vision", "Machine Learning", "Biometrics"]
 };
