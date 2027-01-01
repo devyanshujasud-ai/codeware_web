@@ -38,6 +38,9 @@ function LeadershipHeader() {
 function LeadershipCard({ person }: { person: typeof MENTOR | typeof PRESIDENT }) {
   const { name, role } = person;
   const isMentor = 'interests' in person;
+  const tags = isMentor
+    ? ['Research', 'Guidance', 'Innovation', 'Mentorship', 'Technology', 'Academia']
+    : [person.domain, ...person.languages.split(', '), person.project.name];
 
   return (
     <div
@@ -47,6 +50,19 @@ function LeadershipCard({ person }: { person: typeof MENTOR | typeof PRESIDENT }
         minHeight: 'clamp(420px, 60vw, 680px)',
       }}
     >
+      <div className="relative z-30 px-4 sm:px-6 md:px-10 pt-4 sm:pt-6 md:pt-8">
+        <div className="flex flex-wrap items-center gap-2 md:gap-3 text-[8px] sm:text-[9px] md:text-[10px] uppercase tracking-[0.25em] text-[#A1A6B4]/60">
+          {tags.map((tag, i) => (
+            <span key={tag} className="flex items-center gap-2 md:gap-3 shrink-0">
+              <span className="hover:text-[#00D4FF]/70 transition-colors duration-300 cursor-default">{tag}</span>
+              {i !== tags.length - 1 && (
+                <span className="text-[#00D4FF]/30">•</span>
+              )}
+            </span>
+          ))}
+        </div>
+      </div>
+
       <div className="relative z-30 px-4 sm:px-6 md:px-10 mt-5 sm:mt-6 md:mt-10 flex flex-col md:flex-row justify-between items-start gap-2 md:gap-4">
         <div>
           <h3 className="text-xl sm:text-2xl md:text-3xl lg:text-[2.2rem] font-bold text-[#F1F3F5] tracking-tight leading-tight">
