@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { MENTOR, PRESIDENT } from '@/lib/data/people';
 import CoreTeamStrip from './CoreTeamStrip';
 
@@ -49,7 +50,9 @@ function LeadershipCard({ person }: { person: typeof MENTOR | typeof PRESIDENT }
       <div className="relative z-30 px-4 sm:px-6 md:px-10 mt-5 sm:mt-6 md:mt-10 flex flex-col md:flex-row justify-between items-start gap-2 md:gap-4">
         <div>
           <h3 className="text-xl sm:text-2xl md:text-3xl lg:text-[2.2rem] font-bold text-[#F1F3F5] tracking-tight leading-tight">
-            {name}
+            {isMentor ? name : (
+              <Link href={`/team#${person.id}`} className="hover:text-primary">{name}</Link>
+            )}
           </h3>
           <p className="text-[#A1A6B4] text-xs sm:text-sm md:text-[15px] mt-1">
             {role}
