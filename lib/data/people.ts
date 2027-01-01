@@ -1,5 +1,12 @@
 import type { TeamMember } from '@/lib/types';
 
+export const MENTOR = {
+  name: "Dr. Kavita Singh",
+  role: "Faculty Mentor, Codeware Coding Club",
+  department: "Head, Department of Computer Technology",
+  socials: { linkedin: "https://www.linkedin.com/in/kavita-singh-a497874b" },
+};
+
 export const PRESIDENT = {
   id: "rushikesh-korde",
   name: "Rushikesh Korde",
