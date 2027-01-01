@@ -36,7 +36,7 @@ function LeadershipHeader() {
 }
 
 function LeadershipCard({ person }: { person: typeof MENTOR | typeof PRESIDENT }) {
-  const { name, role } = person;
+  const { name, role, socials } = person;
   const isMentor = 'interests' in person;
   const tags = isMentor
     ? ['Research', 'Guidance', 'Innovation', 'Mentorship', 'Technology', 'Academia']
@@ -84,6 +84,19 @@ function LeadershipCard({ person }: { person: typeof MENTOR | typeof PRESIDENT }
 
       <div className="relative mt-auto bg-gradient-to-t from-[#0c0d0f] via-[#0c0d0f]/90 to-transparent lg:pt-20 z-30 px-4 sm:px-6 md:px-10 pb-4 sm:pb-6 md:pb-8">
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-3 md:gap-4 mb-3 md:mb-5">
+          <div className="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm text-[#A1A6B4]">
+            {'github' in socials && (
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <div className="w-[5px] h-[5px] sm:w-[6px] sm:h-[6px] rounded-full bg-[#00D4FF]/50" />
+                <a className="hover:text-primary" href={socials.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            )}
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <div className="w-[5px] h-[5px] sm:w-[6px] sm:h-[6px] rounded-full bg-[#00D4FF]/30" />
+              <a className="hover:text-primary" href={socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            </div>
+          </div>
+
           <h4 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold uppercase tracking-tight leading-none text-[#F1F3F5]/90">
             {isMentor ? 'Club Mentor' : 'Club President'}
           </h4>
