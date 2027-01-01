@@ -7,6 +7,7 @@ export const PRESIDENT = {
   role: "President, Android Dev Lead",
   branch: "AIDS",
   year: "3rd",
+  languages: "Java, Python",
   socials: {},
 } satisfies TeamMember;
 
