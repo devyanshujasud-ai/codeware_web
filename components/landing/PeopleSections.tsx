@@ -132,6 +132,14 @@ function LeadershipCard({ person }: { person: typeof MENTOR | typeof PRESIDENT }
           </p>
         </div>
       </div>
+
+      <div
+        className="absolute inset-0 rounded-[20px] sm:rounded-[24px] md:rounded-[32px] pointer-events-none z-40 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+        style={{
+          border: '1px solid rgba(0,212,255,0.12)',
+          boxShadow: 'inset 0 0 60px rgba(0,212,255,0.02)',
+        }}
+      />
     </div>
   );
 }
