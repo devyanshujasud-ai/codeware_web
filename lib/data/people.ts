@@ -4,6 +4,9 @@ export const PRESIDENT = {
   id: "rushikesh-korde",
   name: "Rushikesh Korde",
   domain: "App Development",
+  role: "President, Android Dev Lead",
+  branch: "AIDS",
+  year: "3rd",
   socials: {},
 } satisfies TeamMember;
 
