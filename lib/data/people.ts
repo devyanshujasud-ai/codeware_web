@@ -12,6 +12,10 @@ export const PRESIDENT = {
     github: "https://github.com/korderushi07",
     linkedin: "https://www.linkedin.com/in/rushikesh-korde07"
   },
+  project: {
+    name: "Lekhan",
+    description: "A Marathi-language programming environment that enables users to write and execute code using Marathi keywords, making programming more accessible through regional language computing.",
+  }
 } satisfies TeamMember;
 
 // Public profile fields only, with one entry per member.
