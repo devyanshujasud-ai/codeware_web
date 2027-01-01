@@ -8,7 +8,9 @@ export const PRESIDENT = {
   branch: "AIDS",
   year: "3rd",
   languages: "Java, Python",
-  socials: {},
+  socials: {
+    github: "https://github.com/korderushi07",
+  },
 } satisfies TeamMember;
 
 // Public profile fields only, with one entry per member.
