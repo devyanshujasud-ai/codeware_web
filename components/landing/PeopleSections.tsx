@@ -82,6 +82,18 @@ function LeadershipCard({ person }: { person: typeof MENTOR | typeof PRESIDENT }
         </div>
       </div>
 
+      <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
+        <span
+          className="text-[70px] sm:text-[100px] md:text-[170px] lg:text-[210px] font-black tracking-tight leading-none uppercase"
+          style={{
+            color: 'transparent',
+            WebkitTextStroke: '1.5px rgba(255,255,255,0.10)',
+          }}
+        >
+          {isMentor ? 'MENTOR' : 'LEADER'}
+        </span>
+      </div>
+
       <div className="relative mt-auto bg-gradient-to-t from-[#0c0d0f] via-[#0c0d0f]/90 to-transparent lg:pt-20 z-30 px-4 sm:px-6 md:px-10 pb-4 sm:pb-6 md:pb-8">
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-3 md:gap-4 mb-3 md:mb-5">
           <div className="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm text-[#A1A6B4]">
