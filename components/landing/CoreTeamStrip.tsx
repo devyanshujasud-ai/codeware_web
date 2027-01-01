@@ -194,13 +194,13 @@ export default function CoreTeamStrip() {
                     <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-[#FF003C]/80 via-[#FF003C]/15 to-transparent opacity-95 z-20 pointer-events-none" />
 
                     {member.image && (
-                      <div className="absolute inset-0 skew-x-[7deg] sm:skew-x-[10deg] scale-[1.08] z-10">
+                        <div className="absolute inset-x-[-18%] inset-y-0 skew-x-[7deg] sm:skew-x-[10deg] z-10">
                         <Image
                           src={member.image}
                           alt=""
                           fill
                           sizes="(max-width: 640px) 56vw, (max-width: 1024px) 26vw, 12vw"
-                          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                         />
                       </div>
                     )}
