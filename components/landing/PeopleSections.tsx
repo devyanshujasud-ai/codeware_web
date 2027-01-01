@@ -1,4 +1,4 @@
-import { LEADERSHIP, type ClubPerson } from '@/lib/data/people';
+import { MENTOR, PRESIDENT } from '@/lib/data/people';
 import CoreTeamStrip from './CoreTeamStrip';
 
 function LeadershipHeader() {
@@ -34,43 +34,61 @@ function LeadershipHeader() {
   );
 }
 
-function PeopleCards({ people }: { people: ClubPerson[] }) {
+function LeadershipCard({ person }: { person: typeof MENTOR | typeof PRESIDENT }) {
+  const { name, role } = person;
+  const isMentor = 'interests' in person;
+
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {people.map((person) => (
-        <article
-          key={person.id}
-          className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.22)]"
-        >
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{person.role}</p>
-          <h3 className="mt-4 text-2xl font-semibold text-white">{person.name}</h3>
-          {person.department && <p className="mt-2 text-sm text-white/60">{person.department}</p>}
-        </article>
-      ))}
+    <div
+      className="leader-card group relative flex flex-col overflow-hidden rounded-[20px] sm:rounded-[24px] md:rounded-[32px] border border-white/[0.06] w-full"
+      style={{
+        background: 'linear-gradient(155deg, #111315 0%, #0c0d0f 50%, #101214 100%)',
+        minHeight: 'clamp(420px, 60vw, 680px)',
+      }}
+    >
+      <div className="relative z-30 px-4 sm:px-6 md:px-10 mt-5 sm:mt-6 md:mt-10 flex flex-col md:flex-row justify-between items-start gap-2 md:gap-4">
+        <div>
+          <h3 className="text-xl sm:text-2xl md:text-3xl lg:text-[2.2rem] font-bold text-[#F1F3F5] tracking-tight leading-tight">
+            {name}
+          </h3>
+          <p className="text-[#A1A6B4] text-xs sm:text-sm md:text-[15px] mt-1">
+            {role}
+          </p>
+        </div>
+
+        <div className="text-left md:text-right max-w-[220px]">
+          <p className="text-[#A1A6B4]/80 text-xs sm:text-sm leading-relaxed">
+            {isMentor ? person.department : `${person.branch}, ${person.year} Year`}
+          </p>
+        </div>
+      </div>
+
+      <div className="relative mt-auto bg-gradient-to-t from-[#0c0d0f] via-[#0c0d0f]/90 to-transparent lg:pt-20 z-30 px-4 sm:px-6 md:px-10 pb-4 sm:pb-6 md:pb-8">
+        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-3 md:gap-4 mb-3 md:mb-5">
+          <h4 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold uppercase tracking-tight leading-none text-[#F1F3F5]/90">
+            {isMentor ? 'Club Mentor' : 'Club President'}
+          </h4>
+        </div>
+      </div>
     </div>
   );
 }
 
-function PeopleEmptyState({
-  label,
-  title,
-  description,
-}: {
-  label: string;
-  title: string;
-  description: string;
-}) {
+function LeadershipSection() {
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.07] via-white/[0.025] to-transparent p-7 sm:p-10">
-      <span aria-hidden="true" className="pointer-events-none absolute -right-4 -top-16 select-none font-display text-[9rem] font-black leading-none text-white/[0.025] sm:text-[13rem]">
-        CW
-      </span>
-      <div className="relative max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">{label}</p>
-        <h3 className="mt-4 text-2xl font-semibold text-white sm:text-3xl">{title}</h3>
-        <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">{description}</p>
+    <section
+      id="leadership"
+      className="px-4 sm:px-6 lg:px-10 py-14 sm:py-20 md:py-28 bg-[#09090b]"
+    >
+      <div className="max-w-7xl mx-auto">
+        <LeadershipHeader />
+
+        <div className="flex flex-col gap-6 sm:gap-8 md:gap-10">
+          <LeadershipCard person={MENTOR} />
+          <LeadershipCard person={PRESIDENT} />
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -78,20 +96,7 @@ export default function PeopleSections() {
   return (
     <>
       <CoreTeamStrip />
-      <section id="leadership" className="px-4 sm:px-6 lg:px-10 py-14 sm:py-20 md:py-28 bg-[#09090b]">
-        <div className="max-w-7xl mx-auto">
-          <LeadershipHeader />
-          {LEADERSHIP.length > 0 ? (
-            <PeopleCards people={LEADERSHIP} />
-          ) : (
-            <PeopleEmptyState
-              label="Faculty and club guidance"
-              title="Leadership details are coming soon."
-              description="Confirmed faculty and club leadership information will be shared here."
-            />
-          )}
-        </div>
-      </section>
+      <LeadershipSection />
     </>
   );
 }

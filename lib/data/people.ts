@@ -309,12 +309,3 @@ export const CORE_TEAM = [
   }),
   ...MEMBERS.filter((member) => member.role && !featuredCards.some((card) => card.id === member.id)),
 ];
-
-export interface ClubPerson {
-  id: string;
-  name: string;
-  role: string;
-  department?: string;
-}
-
-export const LEADERSHIP: ClubPerson[] = [];
