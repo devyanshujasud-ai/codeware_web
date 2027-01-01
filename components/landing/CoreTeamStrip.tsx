@@ -200,7 +200,7 @@ export default function CoreTeamStrip() {
                           alt=""
                           fill
                           sizes="(max-width: 640px) 56vw, (max-width: 1024px) 26vw, 12vw"
-                          className="object-contain object-bottom transition-transform duration-700 ease-out group-hover:scale-105"
+                          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                         />
                       </div>
                     )}
