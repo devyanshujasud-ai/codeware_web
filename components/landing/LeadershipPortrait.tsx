@@ -64,6 +64,14 @@ export default function LeadershipPortrait({ variant, src, name }: PortraitProps
   return (
     <div className="pointer-events-none relative z-10 mt-3 h-[clamp(230px,78vw,390px)] overflow-hidden lg:absolute lg:inset-x-0 lg:bottom-[6%] lg:mt-0 lg:h-[85%]">
       <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-40"
+        style={{
+          background: 'radial-gradient(#00d4ff 1px, transparent 1.2px) center / 6px 6px',
+          maskImage: 'radial-gradient(ellipse 66% 48% at 50% 52%, black 20%, transparent 78%)',
+        }}
+      />
+      <div
         className="absolute left-1/2 -translate-x-1/2 h-full"
         style={{
           aspectRatio: `${width} / ${windowHeight}`,
