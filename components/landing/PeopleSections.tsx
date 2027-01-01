@@ -1,5 +1,6 @@
 'use client';
 
+import LeadershipPortrait from './LeadershipPortrait';
 import Link from 'next/link';
 import { MENTOR, PRESIDENT } from '@/lib/data/people';
 import CoreTeamStrip from './CoreTeamStrip';
@@ -41,7 +42,7 @@ function LeadershipHeader() {
 }
 
 function LeadershipCard({ person }: { person: typeof MENTOR | typeof PRESIDENT }) {
-  const { name, role, socials } = person;
+  const { name, role, image, socials } = person;
   const isMentor = 'interests' in person;
   const tags = isMentor
     ? ['Research', 'Guidance', 'Innovation', 'Mentorship', 'Technology', 'Academia']
@@ -98,6 +99,8 @@ function LeadershipCard({ person }: { person: typeof MENTOR | typeof PRESIDENT }
           {isMentor ? 'MENTOR' : 'LEADER'}
         </span>
       </div>
+
+      <LeadershipPortrait variant={isMentor ? 'mentor' : 'president'} src={image} name={name} />
 
       <div className="relative mt-auto bg-gradient-to-t from-[#0c0d0f] via-[#0c0d0f]/90 to-transparent lg:pt-20 z-30 px-4 sm:px-6 md:px-10 pb-4 sm:pb-6 md:pb-8">
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-3 md:gap-4 mb-3 md:mb-5">
