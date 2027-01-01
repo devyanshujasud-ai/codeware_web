@@ -1,6 +1,11 @@
+'use client';
+
 import Link from 'next/link';
 import { MENTOR, PRESIDENT } from '@/lib/data/people';
 import CoreTeamStrip from './CoreTeamStrip';
+import { useRef } from 'react';
+import { useGSAP } from '@gsap/react';
+import { gsap } from '@/hooks/useGSAPAnimation';
 
 function LeadershipHeader() {
   return (
@@ -145,8 +150,26 @@ function LeadershipCard({ person }: { person: typeof MENTOR | typeof PRESIDENT }
 }
 
 function LeadershipSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    gsap.from('.leader-card', {
+      opacity: 0,
+      y: 80,
+      duration: 1.2,
+      stagger: 0.3,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: 'top 75%',
+      },
+    });
+  }, { scope: sectionRef });
+
   return (
     <section
+      ref={sectionRef}
       id="leadership"
       className="px-4 sm:px-6 lg:px-10 py-14 sm:py-20 md:py-28 bg-[#09090b]"
     >
