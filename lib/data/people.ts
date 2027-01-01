@@ -274,7 +274,7 @@ export const MEMBERS: TeamMember[] = [
 
 // Homepage display names and order are independent of the Team page.
 const featuredCards = [
-  { id: 'rushikesh-korde', name: 'Rishikesh Korde' },
+  { id: PRESIDENT.id },
   { id: 'devyanshu-suresh-jasud', name: 'Devyanshu Jasud' },
   { id: 'himanshu-borikar' },
 ];
