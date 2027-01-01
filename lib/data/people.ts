@@ -3,6 +3,7 @@ import type { TeamMember } from '@/lib/types';
 export const PRESIDENT = {
   id: "rushikesh-korde",
   name: "Rushikesh Korde",
+  image: "/images/people/rushikesh-korde.jpg",
   domain: "App Development",
   role: "President, Android Dev Lead",
   branch: "AIDS",
