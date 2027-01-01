@@ -67,6 +67,7 @@ export default function LeadershipPortrait({ variant, src, name }: PortraitProps
         className="absolute left-1/2 -translate-x-1/2 h-full"
         style={{
           aspectRatio: `${width} / ${windowHeight}`,
+          maskImage: 'linear-gradient(black 73%, transparent 99%)',
         }}
       >
         <div className="absolute w-full" style={{ top: `-${100 * top / windowHeight}%`, aspectRatio: `${width} / ${height}` }}>
